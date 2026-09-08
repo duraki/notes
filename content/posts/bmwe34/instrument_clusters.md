@@ -4,7 +4,7 @@ title: "Instrument Clusters"
 
 Several different versions of BMW E34 Instrument Clusters exists and were produced during the manufacturing process starting from 1988. up to 1996. which is the latest production of this 5-Series take turn. Very simplified, there are few different versions of E34 instrument cluster, where we can group a so called **Low** instrument cluster specifications, and **High** cluster specifications. All BMW E34 (7-Series) models use same instrument clusters as the E34 models. An experienced electrician [can convert clusters from Low ↔ High](/cluster-conversion) type, or further do various [Cluster Moddings](/cluster-modding-inspiration).
 
-A separate note in [VDO Instrument Cluster Display](/bmw/e34/ic/displays) provide more details on the LCD Display Modules used in BMW E34 Instrument Clusters.
+A separate note in [VDO Instrument Cluster Display](/bmw/e34/ic/displays) provide more details on the LCD Display Modules used in BMW E34 Instrument Clusters. See also the community wiki at [`e30zone.net`](https://www.e30zone.net/) for BMW's [E30 models instrument cluster](https://www.e30zone.net/e30wiki/index.php?title=Instruments) specifications, as well as [`M50`](https://www.e30zone.net/e30wiki/index.php?title=M5x#M50)/[`M50TU`](https://www.e30zone.net/e30wiki/index.php?title=M5x#M50TU) page details that were fitted in BMW E34 series.
 
 {{< notice >}}
 Instrument Clusters: LOW vs HIGH

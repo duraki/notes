@@ -60,7 +60,7 @@ new theft protection system, with greater capabilities and a higher level of sec
 
 The EWS II system operates independent of the actual mechanical key of the vehicle. The mechanical key only makes a request to the vehicle starting system. The electronical verification of the key is required before the starting procedure is initiated by the vehicle.
 
-The system features wireless communication between a programmed [EEPROM](/eeprom) housed in the *ignition key*, and the actual *EWS II control module*. Therefore, a vehicle key which is properly coded to the EWS II control module is required before starting operation of the vehicle continues. 
+The system features wireless communication between a programmed [EEPROM](/eeprom) housed in the *ignition key*, and the actual *EWS II control module*. Therefore, a vehicle key which is properly coded to the EWS II control module is required before starting operation of the vehicle continues.
 
 The EWS II and the DME control modules are synchronized through an *Individual Serial Number* (ISN). The ISN, stored in the EWS II control module, must match that of the DME each time the ignition is switched to "**ON**" position, and before the engine operation of the vehicle is allowed.
 
@@ -173,3 +173,4 @@ It's possible to bypass EWS2 immobiliser module on BMW E34 having the EWS1 chip 
 * [Drive Away Protection/EWS I/II/III Technical Documentation (PDF)](http://www.unofficialbmw.com/images/BMW_EWS.pdf)
 * [DIY Immobilizer Bypass on swapped ECU for older Toyota vehicles](https://www.instructables.com/DIY-Immobilizer-Hacking-for-Lost-Keys-or-Swapped-E/)
 * [How to test BMW EWS v2 before replacement](https://www.rpmmotorsport.net/pages/bmw-ews2-testing-before-replacement)
+* [BMW E34 EWS II & III - 3.2 Systems](https://carlabimmo.com/clixe-manuals/immobilizers/bmw/bmw.pdf) Immo Bypass (PDF)

@@ -3,6 +3,7 @@ title: "Steering Wheel Panel"
 url: /bmw/modding/steeringwheel
 ---
 
+There is a step-by-step guide on how to build a steering wheel panel with buttons via Arduino for a real vehicle, which is available on [Youtube](https://www.youtube.com/watch?v=0bydUejzJZ8). The guide is titled _"Building a Sequential Shift Light - DIY GUIDE"_ from [TechBeaver](https://www.youtube.com/@TechBeaver/videos) user who created it.
 
 ### Inspiration
 
