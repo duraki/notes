@@ -110,6 +110,7 @@ Add Caption Here
 {{ < /notice >}}
 {{ < callout emoji="🥳" text="Some long long notes text goes here." > }}
 ```
+
 {{< notice >}}
 Add Caption Here
 {{< /notice >}}
