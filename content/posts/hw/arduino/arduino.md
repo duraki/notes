@@ -13,7 +13,7 @@ There are many Arduino (ARV) [MCU](/electronics/mcu)s board models on the market
   - Perfect for beginners, provides basic functionalities
   - Used widely and well documented
   - Based on the ATmega328
-  - Includes 14 digital I/O pins (6 pins can be used for PWM outputs) 
+  - Includes 14 digital I/O pins (6 pins can be used for PWM outputs)
   - Includes 6 analogue inputs
   - Includes a 16 MHz crystal oscillator
   - USB connection, Power Jack, an ICSP header & a 'Reset' button
@@ -84,7 +84,12 @@ There are many Arduino (ARV) [MCU](/electronics/mcu)s board models on the market
 
 <table style="overflow-x: scroll; font-size: 8px;"><tbody><tr><th>Name</th><th>Processor</th><th><strong>Input Voltage</strong></th><th><strong>CPU</strong></th><th><strong>Analog I/O</strong></th><th><strong>Digital I/O+PWM</strong></th><th><strong>EEPROM [kB]</strong></th><th><strong>SRAM [kB]</strong></th><th><strong>Flash [kB]</strong></th><th><strong>USB</strong></th><th><strong>UART</strong></th></tr><tr><td>Uno</td><td>ATmega328P</td><td>5 V/ 7-12 V</td><td>16MHz</td><td>`6/0</td><td>14/6</td><td>1</td><td>2</td><td>32</td><td>Regular</td><td>1</td></tr><tr><td>Nano</td><td>ATmega168<br>ATmega328P<br>&nbsp;</td><td>5 V / 7-9 V</td><td>16MHz</td><td>8/0</td><td>14/6</td><td>0.5121</td><td>12</td><td>16<br>32</td><td>Mini</td><td>1</td></tr><tr><td>Leonardo</td><td>ATmega32U4</td><td>5 V / 7-12 V</td><td>16MHz</td><td>12/0</td><td>20/7</td><td>1</td><td>2.5</td><td>32</td><td>Micro</td><td>1</td></tr><tr><td>Micro</td><td>ATmega32U4</td><td>5 V / 7-12 V</td><td>16MHz</td><td>12/0</td><td>20/7</td><td>1</td><td>2.5</td><td>32</td><td>Micro</td><td>1</td></tr><tr><td>Esplora</td><td>ATmega32U4</td><td>5 V / 7-12 V</td><td>16MHz</td><td>–</td><td>–</td><td>1</td><td>2.5</td><td>32</td><td>Micro</td><td>–</td></tr><tr><td>Due</td><td>ATSAM3X8E</td><td>3.3 V / 7-12 V</td><td>84MHz</td><td>12/2</td><td>54/12</td><td>–</td><td>96</td><td>512</td><td>2 Micro</td><td>4</td></tr><tr><td>Mega2560</td><td>ATmega2560</td><td>5 V / 7-12 V</td><td>16MHz</td><td>16/0</td><td>54/15</td><td>4</td><td>8</td><td>256</td><td>Regular</td><td>4</td></tr><tr><td>Zero</td><td>ATSAMD21G18</td><td>3.3 V / 7-12 V</td><td>48MHz</td><td>6/1</td><td>14/10</td><td>–</td><td>32</td><td>256</td><td>2 Micro</td><td>2</td></tr><tr><td>MKR1000</td><td>SAMD21 Cortex-M0+</td><td>3.3 V / 5 V</td><td>48MHz</td><td>7/1</td><td>8/4</td><td>–</td><td>32</td><td>256</td><td>Micro</td><td>1</td></tr><tr><td>MKRZero</td><td>SAMD21 Cortex-M0+<br>32bit low power ARM MCU</td><td>3.3 V</td><td>48MHz</td><td>7 (ADC8/10/12 bit) /1(DAC10bit)</td><td>22/12</td><td>No</td><td>32KB</td><td>256KB</td><td>1</td><td>1</td></tr><tr><td>Yùn</td><td>ATmega32U4<br>AR9331 Linux</td><td>5 V</td><td>16 MHz<br>400 MHZ&nbsp;</td><td>12/0</td><td>20/7</td><td>01</td><td>2.5<br>16 MB</td><td><br>64 MB</td><td>Micro</td><td>1</td></tr><tr><td>LilyPad</td><td>ATmega168V<br>ATmega328P</td><td>2.7-5.5 V / 2.7-5.5 V</td><td>8 MHz</td><td>6/0</td><td>14/6</td><td>0.512</td><td>1</td><td>16</td><td>–</td><td>–</td></tr></tbody></table>
 
-### Other Resources
+### References
+
+* [docs.arduino.cc](https://docs.arduino.cc/tutorials/) for official tutorials
+* [Arduino Libraries](https://www.arduinolibraries.info) for list of libraries
+
+### Tutorials
 
 * [Display/LCD Animations on the Arduino (Easeing Functions)](https://andybrown.me.uk/2010/12/05/animation-on-the-arduino-with-easing-functions/)
 * [Display/LCD Backlight & Contrast Manager in Arduino](https://andybrown.me.uk/2010/11/28/lcd-backlight-and-contrast-manager/)
@@ -94,6 +99,7 @@ There are many Arduino (ARV) [MCU](/electronics/mcu)s board models on the market
 * [Interfacing Neopixel LED Strip with Arduino](https://circuitdigest.com/microcontroller-projects/interfacing-neopixel-led-strip-with-arduino)
 
 
-### Implementations
+### Tools & Implementations
 
 * [analogBuffer](https://github.com/autosportlabs/analogBuffer) circuit analog isoboard
+* [Wokwi Simulator for Arduino](https://wokwi.com/arduino) for simulating Arduino circuits
