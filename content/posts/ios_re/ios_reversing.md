@@ -4,6 +4,107 @@ title: "iOS Reverse Engineering"
 
 The notes at [Objective-C RevEng](/objective-c-re) provides introduction to all Objective-C related Reverse Engineering techniques and tactics you might use during [macOS Reverse Engineering](/macos-reverse-engineering) or otherwise, during iOS app. reversing.
 
+Make sure to have `imobiledevice` installed on MacOS host to use `iproxy` (SSH via port forwarding) proxy to access iOS device, and `ideviceinstaller` to install apps:
+
+```
+$ brew install libimobiledevice     # install imobiledevice tools
+$ brew install ideviceinstaller     # install ideviceinstaller tools
+```
+
+{{< details "Other utilities in `libimobiledevice` - Expand" >}}
+List connected device information and capabilities:
+
+```
+$ ideviceinfo -s
+# ...
+BasebandCertId: 2315222XXX
+BasebandKeyHashInformation: AKeyStatus: 2
+ SKeyHash: u+/tcCwvaQ+[REDACTED]=
+ SKeyStatus: 0
+BasebandSerialNumber: XXXXX==
+BasebandVersion: 8.50.04
+BoardId: 6
+BuildVersion: 20H330
+CPUArchitecture: arm64
+ChipID: 32789
+DeviceClass: iPhone
+DeviceColor: 1
+DeviceName: [REDACTED]
+DieID: 1693XXXXXXXXXXXX
+HardwareModel: D22AP
+HasSiDP: true
+HumanReadableProductVersionString: 16.7.7
+PartitionType: GUID_partition_scheme
+ProductName: iPhone OS
+ProductType: iPhone10,3
+ProductVersion: 16.7.7
+ProductionSOC: true
+ProtocolVersion: 2
+SupportedDeviceFamilies[1]:
+ 0: 1
+TelephonyCapability: true
+UniqueChipID: 1693XXXXXXXXXXXX
+UniqueDeviceID: d7d5b623ac4e29XXXXXXXXXXXXXXXXXXXXXXXXXX
+WiFiAddress: b0:19:XX:XX:XX:XX
+```
+
+Show or set current device name:
+
+```
+$ idevicename
+# dcLLC's (DCSEC.us) Pentesting Labs, iPhone Device
+```
+
+Use `idevicesyslog` to view system logs (similar to `tail -f /var/log/syslog`):
+
+```
+$ idevicesyslog
+# ... [redacted] ...
+```
+
+Reference to [Utilities](https://libimobiledevice.org/docs/libimobiledevice/latest/index.html#autotoc_md5) section in the official `libimobiledevice` documentation for more information on built-in utilities.
+{{< /details >}}
+
+Once installed, you can use `iproxy` to forward SSH connections to your iOS device, and `ideviceinstaller` to install apps:
+
+```
+$ iproxy 2222 22        # forward SSH connection to iOS device (2222 ~> 22)
+```
+
+The above command will forward connection from port 2222 on the host to port 22 on the iOS device, but utilizes USB connection to the iOS device to forward the connection:
+
+```
+# if asked for password, default is 'alpine'
+$ ssh root@localhost -p 2222  # access iOS device via ssh
+
+# copy the id_rsa.pub key from the host MacOS to the
+# iOS device, so you don't need to enter password every time
+$ ssh-copy-id -i ~/.ssh/id_rsa.pub root@localhost -p2222
+```
+
+{{< details "iPhone (iOS) Lab Testing Device Connectivity - (Expand)" >}}
+{{< imgcap title="Using `iproxy` to forward USB connection as a reverse SSH tunnel to the iOS device" src="/posts/image/ios-iproxy-ssh-iphone-device.png" >}}
+
+{{< imgcap title="Using `idevicesyslog` to show system device logs from USB connected iOS device" src="/posts/image/ios-iproxy-ssh-iphone-device-idevicesyslog.png" >}}
+{{< /details >}}
+
+You can now install apps on your iOS device using `ideviceinstaller`:
+
+```
+$ ideviceinstaller install <app_path>  # install app from local path
+```
+
+For example, to install an app from a local path (a filename with `*ipa` extension):
+
+```
+# make sure to have ideviceinstaller installed
+$ brew install ideviceinstaller
+
+# install app from local path
+$ ideviceinstaller install "$HOME/Projects/MobileApp/MobileApp.ipa"
+# ...
+```
+
 **Restart SpringBoard if iPhone crashed**
 
 ```
@@ -14,7 +115,17 @@ $ killall -SIGSEGV SpringBoard ^  // Safe Mode
 **Print iOS Logs from Terminal**
 
 ```
-$ tail -f /var/log/syslog
+$ tail -f /var/log/syslog   # usually does not exist
+```
+
+Instead, use `idevicesyslog` to view system logs from the iOS device:
+
+```
+# below command starts reverse ssh tunnel for usb device and prints device name
+$ iproxy 2222 22 && idevicename # start reverse ssh/usb device tunnel
+
+# view system logs from iOS device connected via USB
+$ idevicesyslog
 ```
 
 **Use `mobdevim` to interact with iOS device**

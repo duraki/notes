@@ -2,7 +2,7 @@
 title: "~ ideas"
 ---
 
-* [MacOS Reverse Engineering Companion App (idea)](/MacOS-RE-Companion-App)
+* [MacOS Reverse Engineering Companion App (idea)](/ideas/misc/macos-re-companion-app)
 * Identification of [cellular networks](https://github.com/seemoo-lab/CellGuard)
 * Add this notes and my blog to [engineering-blogs](https://github.com/kilimchoi/engineering-blogs) repo
 * Use [m1ddc](https://github.com/waydabber/m1ddc) utility to control external displays
@@ -18,10 +18,11 @@ title: "~ ideas"
 
 ## OS//Operating Systems
 
-* **Desktop**
-  - [Citadel - Nextgen Subgraph OS](https://subgraph.com/)
-  - [Linux Tails](https://tails.net/), [Whonix](https://www.whonix.org/)
-  - [ParrotSec OS](https://www.parrotsec.org/) - An offsec/cyber-oriented Linux Distro, alt. to *Kali Linux*
+* **Desktop//OS**
+  - Checkout my [`xen-vmm`](/xenvmm) [system setup](https://qubesos.org) Qubes OS setup, and other [Linux Notes](/linux-notes) for customization
+  - [Citadel - Nextgen Subgraph OS](https://subgraph.com/) (Operating System)
+  - [ParrotSec OS](https://www.parrotsec.org/) - An offsec/cyber-oriented Linux Distro, alt. to *Kali Linux* (Operating System)
+  - [Linux Tails](https://tails.net/), [Whonix](https://www.whonix.org/) (Privacy-oriented, Operating System(s))
 * **Mobile**
   - [GrapheneOS](https://grapheneos.org/), see [device support](https://grapheneos.org/faq#supported-devices)
   - [Island Sandbox Environment](https://island.oasisfeng.com/)

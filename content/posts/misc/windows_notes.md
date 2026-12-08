@@ -2,10 +2,9 @@
 title: "Windows Notes"
 ---
 
-
 ### Hacking
 
-When setting up Reverse Engineering workstation, use `retoolkit` for a start kit. You may [try Windows inside a Docker container](https://github.com/dockur/windows) if running virtualized environment. 
+When setting up Reverse Engineering workstation, use `retoolkit` for a start kit. You may [try Windows inside a Docker container](https://github.com/dockur/windows) if running virtualized environment.
 
 ---
 
@@ -42,11 +41,12 @@ Resource:
 * [Adding reaction GIFs to Windows Terminal](https://www.hanselman.com/blog/adding-reaction-gifs-for-your-build-system-and-the-windows-terminal)
 * [Make Windows Terminal pretty with Powerline, Nerd Fonts, WSL, and oh-my-posh](https://www.hanselman.com/blog/how-to-make-a-pretty-prompt-in-windows-terminal-with-powerline-nerd-fonts-cascadia-code-wsl-and-ohmyposh)
 * [Tweak Windows to open Command Prompt/Powershell directly from startmenu](https://www.hanselman.com/blog/how-to-make-command-prompt-powershell-or-any-shell-launch-from-the-start-menu-directly-into-windows-terminal)
+* [Invisible Lockscreen  for Win7+](https://github.com/billiegoose/lock-screen)
 
 ### Tools
 
 * [Yori](https://www.hanselman.com/blog/yori-the-quiet-little-cmd-replacement-that-you-need-to-install-now) - Handy little `cmd` replacement
-* [QuickLook](https://www.microsoft.com/en-us/p/quicklook/9nv4bs3l1h4s?activetab=pivot:overviewtab&WT.mc_id=-blog-scottha) - A MacOS alternative for Windows Explorer, press `Space` to get a preview
+* [QuickLook](https://www.microsoft.com/en-us/p/quicklook/9nv4bs3l1h4s?activetab=pivot:overviewtab&WT.mc_id=-blog-scottha) - A MacOS alternative for Windows Explorer, press `Space` to get a preview, see also an OSS [`windows-quick-preview`](https://github.com/kushagrasinghx/windows-quick-preview) project on GitHub
 * [Eartrumper](https://eartrumpet.app) - Volume control for Windows
 * [Teracopy](https://www.codesector.com/teracopy) - Copy your files faster and more securely, also available for [MacOS](https://www.codesector.com/teracopy-for-mac) (~ $30 💰)
 * [ShellExView](https://www.nirsoft.net/utils/shexview.html) - The ShellExView utility displays the details of shell extensions installed on your computer

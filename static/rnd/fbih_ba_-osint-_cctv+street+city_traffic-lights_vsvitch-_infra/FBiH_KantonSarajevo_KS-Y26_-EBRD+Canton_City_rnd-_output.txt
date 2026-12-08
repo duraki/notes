@@ -1,0 +1,1291 @@
+Yes. I dug considerably further into the Sarajevo project, including the EBRD procurement trail, Sarajevo Canton documentation, the 2024–2026 implementation updates, the applicable Bosnian/European standards, and the contractor's published information.
+
+The most important conclusion is:
+
+> **Sarajevo now has a modern local traffic-controller architecture with functional safety/conflict monitoring requirements, but I cannot yet substantiate that it uses a separate, US-style MMU/CMU with a physically wired conflict matrix. The available evidence points more toward European EN 12675-compliant safety functionality integrated into the traffic-signal controller/cabinet.**
+
+That distinction is quite important for your research.
+
+---
+
+# 1. What Sarajevo actually implemented
+
+The project is much more substantial than simply putting "smart software" on old traffic lights.
+
+Sarajevo Canton contracted a **€9.53 million** project for construction/equipping of a Traffic Management Centre (TMC) and implementation of an Adaptive Traffic Management System (ATMS). The contract was signed on **27 November 2023** with the joint venture **BS Telecom Solutions d.o.o. Sarajevo + BH Telecom d.d. Sarajevo**, with a scheduled completion date of 20 May 2025. 
+
+[EBRD contract award notice](https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=29406214&utm_source=chatgpt.com)
+
+The project covers approximately **163 signalized intersections**. During the physical works, Sarajevo replaced/installed:
+
+- traffic-signal heads;
+- signal poles and portals;
+- cabling and underground infrastructure;
+- traffic-signal cabinets;
+- LED signal heads;
+- pedestrian push-buttons;
+- inductive loops;
+- radar detectors;
+- PTZ cameras;
+- tram detection/prioritization equipment;
+- communications infrastructure;
+- and the central Traffic Management Centre.
+
+The Canton explicitly says that **new traffic-signal cabinets ("semaforski ormari")** were installed as part of the project. 
+
+And as of May 2026, the Canton stated that equipment had been installed at **all 163 intersections**, with radar detectors and inductive loops feeding information to the local signal controllers and the central control system. 
+
+So we are definitely dealing with **new field control equipment**, not merely a central software overlay.
+
+---
+
+# 2. The architecture appears to be hierarchical
+
+From the public material, the architecture can reasonably be represented like this:
+
+```text
+                 ┌──────────────────────────────┐
+                 │ Sarajevo Traffic Management  │
+                 │ Centre (TMC)                 │
+                 │                              │
+                 │ BS Telecom / ATMS software   │
+                 └──────────────┬───────────────┘
+                                │
+                         communications
+                                │
+              ┌─────────────────┼─────────────────┐
+              │                 │                 │
+              ▼                 ▼                 ▼
+        Intersection 1    Intersection 2    Intersection N
+        local controller  local controller  local controller
+              │                 │                 │
+        ┌─────┼─────┐     ┌─────┼─────┐     ┌─────┼─────┐
+        │     │     │     │     │     │     │     │     │
+       radar loop camera     radar loop camera  radar loop camera
+        │     │     │         │     │             │
+        └─────┴─────┘         └─────┴─────────────┘
+              │
+              ▼
+        Signal outputs
+        R / Y / G / pedestrian
+```
+
+This is important from a safety perspective.
+
+The central system is **not supposed to be the thing directly deciding whether two physically conflicting greens can illuminate simultaneously**.
+
+The local controller must remain responsible for the safe operation of the intersection.
+
+That is exactly the philosophy behind the European traffic-controller safety standard.
+
+---
+
+# 3. The key standard: BAS EN 12675
+
+This is probably the most important discovery for your research.
+
+Bosnia and Herzegovina has adopted **BAS EN 12675:2018 — Traffic signal controllers — Functional safety requirements**. It is the identical adoption of **EN 12675:2017**. 
+
+[ISBIH — BAS EN 12675:2018](https://isbih.gov.ba/en/standard/303636?utm_source=chatgpt.com)
+
+The standard explicitly concerns controllers that must safely control **conflicting vehicular and pedestrian traffic**.
+
+More importantly, EN 12675 explicitly deals with:
+
+- conflicting greens;
+- unwanted signal groups;
+- green/yellow conflicts;
+- green/red conflicts;
+- absent red signals;
+- incorrect signal sequences;
+- incorrect timing;
+- controller diagnostic checks;
+- controller failure modes;
+- and transition to a safe state following a major fault. 
+
+This is extremely close to the safety function you were describing as an MMU.
+
+---
+
+# 4. But EN 12675 does NOT necessarily mean a separate MMU
+
+This is where I would modify the terminology in your original description.
+
+In a traditional North American traffic cabinet, you might have:
+
+```text
+Traffic controller
+       │
+       ▼
+Independent MMU / Conflict Monitor
+       │
+       ▼
+Flash transfer / safety relay
+       │
+       ▼
+Signal heads
+```
+
+The MMU physically monitors signal voltages and detects prohibited combinations.
+
+But the European approach embodied in **EN 12675** is somewhat broader.
+
+The standard defines the **traffic signal controller itself** as including monitoring functionality and requires diagnostic checks within the controller. In the event of a serious fault, the controller must move into a failure mode. 
+
+For example, EN 12675 contains requirements corresponding to:
+
+> simultaneous display of conflicting green signals → fault
+
+and:
+
+> continuous diagnostic checks → failure mode. 
+
+
+So a Sarajevo controller could satisfy the safety requirement with something like:
+
+```text
+             ┌───────────────────────┐
+             │ Main controller       │
+             │                       │
+             │ adaptive algorithms   │
+             │ signal sequencing     │
+             └──────────┬────────────┘
+                        │
+                        ▼
+             ┌───────────────────────┐
+             │ Independent safety    │
+             │ logic / processor     │
+             │                       │
+             │ conflict supervision │
+             └──────────┬────────────┘
+                        │
+                        ▼
+                  output drivers
+                        │
+                        ▼
+                   signal heads
+```
+
+rather than:
+
+```text
+Controller → separate MMU PCB → signals
+```
+
+Both architectures can provide the essential safety function.
+
+---
+
+# 5. This is where your "wired whitelist" hypothesis becomes uncertain
+
+Your description:
+
+> "Valid configurations are stored on a circuit board rather than in software, with safe configurations literally wired together."
+
+is characteristic of a particular class of **conflict monitor/MMU architecture**, especially traditional North American equipment.
+
+I have **not found public evidence that Sarajevo uses this exact architecture.**
+
+In fact, the available evidence makes me cautious about saying so.
+
+The European standard is concerned with **the safety function**, not necessarily with a particular physical implementation.
+
+A modern controller can implement the conflict matrix using:
+
+- independent hardware logic;
+- redundant processors;
+- safety-rated processors;
+- monitored output circuits;
+- watchdogs;
+- independent voltage monitoring;
+- hardware interlocks;
+- or combinations of these.
+
+For comparison, European traffic controllers such as SWARCO's ITC-3 implement EN 12675 safety using **independent green-conflict supervision, output current/voltage supervision and redundant safety processors**. 
+
+That is an excellent illustration of why:
+
+**"Has conflict monitoring?"**
+
+and
+
+**"Has a separate MMU containing a physically wired whitelist?"**
+
+are two different questions.
+
+---
+
+# 6. What we know specifically about Sarajevo's controllers
+
+The Sarajevo government's own 2026 description is useful here.
+
+It says that the **radars and inductive loops continuously provide information to the "semaforsk[i] kontrolori" (traffic-signal controllers)** and the central control centre, and that algorithms use this information to change the signal operating regime. 
+
+That gives us a strong indication of:
+
+**detectors → local controller → signal operation → central coordination**
+
+rather than:
+
+**detectors → central computer → raw signal outputs.**
+
+That is a very important safety distinction.
+
+The project also explicitly involved installation of **new signal cabinets**. 
+
+And the Canton describes the central system as providing adaptive control while the intersection controller remains a distinct component.
+
+---
+
+# 7. Sarajevo's existing system was substantially different
+
+There's another interesting finding.
+
+When the project was awarded, the Canton explicitly described the **old system** as lacking automation, traffic counting, adaptive operation and green-wave functionality. 
+
+So you should distinguish:
+
+### Before ATMS
+
+```text
+Fixed-time / conventional signal control
+             │
+             ▼
+       local controller
+             │
+             ▼
+       signal heads
+```
+
+from the new system:
+
+### New Sarajevo ATMS
+
+```text
+        Radar / loops / cameras
+                 │
+                 ▼
+        local signal controller
+                 ▲
+                 │
+          central ATMS
+                 │
+                 ▼
+        adaptive coordination
+```
+
+The safety layer remains local.
+
+---
+
+# 8. Sarajevo's physical implementation is quite extensive
+
+The 2024 implementation documents say the project involved:
+
+- new LED signal heads;
+- new signal cabinets;
+- new cabling;
+- underground cable infrastructure;
+- inductive loops;
+- radar detectors;
+- cameras;
+- pedestrian equipment;
+- tram detection.
+
+By December 2024, work was underway at 37 intersections and **395 new vehicle/tram/pedestrian signal heads** had already been installed. 
+
+By September 2025, all signal portals on the main Ilidža–Baščaršija corridor had reportedly been replaced. 
+
+This matters because it means the safety architecture is presumably being implemented alongside **new cabinet/field wiring**, rather than simply connecting an adaptive software package to decades-old signal equipment.
+
+---
+
+# 9. The system is now in testing/commissioning
+
+There was a schedule discrepancy worth documenting in your research.
+
+The EBRD contract had a scheduled completion date of **20 May 2025**. 
+
+But Sarajevo Canton was still describing:
+
+- system testing,
+- employee training,
+- real-world traffic monitoring,
+
+in **May 2026**. 
+
+A June 2026 report said the physical works had been completed and that the system was expected to be available from July 2026. 
+
+So I would describe the status in a research paper as:
+
+> **The ATMS was physically deployed across 163 intersections and undergoing commissioning/testing in 2026, with operational availability announced for July 2026.**
+
+rather than simply saying "completed in 2025."
+
+---
+
+# 10. The most important unanswered question: where is the conflict matrix?
+
+This is the piece I would pursue next.
+
+For every signalized intersection there should effectively be a matrix something like:
+
+| Signal group | Conflicts with |
+|---|---|
+| Northbound through | Eastbound through |
+| Northbound through | Westbound through |
+| Northbound left | Southbound through |
+| Pedestrian crossing A | conflicting vehicle movements |
+| Tram movement | conflicting road movements |
+| etc. | etc. |
+
+The adaptive algorithm should **never be able to arbitrarily violate this matrix**.
+
+Ideally the architecture is:
+
+```text
+                ADAPTIVE SOFTWARE
+                       │
+             "Give N-S through green"
+                       │
+                       ▼
+              LOCAL CONTROLLER
+                       │
+              ┌────────┴────────┐
+              │ Safety validation│
+              │ / conflict logic│
+              └────────┬────────┘
+                       │
+                 if permissible
+                       │
+                       ▼
+                  OUTPUT STAGE
+                       │
+                       ▼
+                  FIELD SIGNALS
+```
+
+The crucial engineering question is whether the conflict validation is:
+
+**A. independent hardware**
+
+or
+
+**B. safety-rated redundant logic within the controller**
+
+or
+
+**C. ordinary software running on the same processor.**
+
+For a safety-critical system, **C alone would be the concerning architecture**.
+
+---
+
+# 11. What I would request from Sarajevo Canton
+
+For your research, I think you can get a definitive answer by requesting a very specific set of documents.
+
+I'd send the Ministry of Transport a technical-information request asking for:
+
+### A. Traffic controller information
+
+1. Manufacturer
+2. Model number
+3. Hardware revision
+4. Firmware/software version
+5. Number of signal groups
+6. Maximum outputs
+7. Communication protocol with TMC
+8. Controller safety classification
+
+### B. Conflict monitoring
+
+Ask explicitly:
+
+> **Does each traffic signal controller incorporate an independent conflict-monitoring function compliant with BAS EN 12675:2018?**
+
+Then:
+
+> **Is the conflict-monitoring function implemented as a physically independent hardware unit, an independent safety processor, or software running on the main controller processor?**
+
+And:
+
+> **Is there an independent monitoring circuit for the actual signal output voltages/currents at the cabinet/field terminals?**
+
+That last question is particularly important.
+
+---
+
+# 12. Ask for the actual cabinet drawings
+
+This is probably the single most valuable document for your research.
+
+Request:
+
+**"Semaforski ormar — electrical schematic / wiring diagram / cabinet layout."**
+
+You want to see something approximately like:
+
+```text
+                    AC supply
+                       │
+                 ┌─────▼─────┐
+                 │ Protection│
+                 └─────┬─────┘
+                       │
+              ┌────────▼────────┐
+              │ Traffic         │
+              │ Controller      │
+              └───────┬────────┘
+                      │
+             ┌────────▼─────────┐
+             │ Safety / conflict│
+             │ monitoring       │
+             └────────┬─────────┘
+                      │
+                ┌─────▼─────┐
+                │ Output /  │
+                │ relay     │
+                │ modules   │
+                └─────┬─────┘
+                      │
+                field wiring
+                      │
+             ┌────────▼────────┐
+             │ Signal heads    │
+             └─────────────────┘
+```
+
+If you see an **independent safety processor, relay/interlock, monitored output stage or separate conflict-monitor module**, you have your answer.
+
+---
+
+# 13. Ask for the "signal group conflict matrix"
+
+This is even more useful than simply asking "does it have an MMU?"
+
+Request:
+
+> **Signal group / phase conflict matrices for representative Sarajevo intersections, including the configuration files or engineering documentation defining permitted and prohibited simultaneous signal states.**
+
+Then ask whether the matrix is stored:
+
+- in controller firmware;
+- in non-volatile memory;
+- in a safety processor;
+- on a removable configuration module;
+- on a hardware programming card;
+- or elsewhere.
+
+That will directly answer your original question about the **"whitelist."**
+
+---
+
+# 14. Ask about failure testing
+
+For traffic-safety research, I'd go one step further.
+
+Ask for the **FAT/SAT test protocols**.
+
+Specifically:
+
+### Fault injection tests
+
+Did they test:
+
+- conflicting green command?
+- stuck green output?
+- failed red output?
+- failed yellow output?
+- controller CPU failure?
+- watchdog failure?
+- communication loss with TMC?
+- detector failure?
+- power failure?
+- corrupted configuration?
+- output-driver failure?
+- short circuit?
+- incorrect signal sequence?
+
+And what happens?
+
+The desired result should be some form of:
+
+```text
+FAULT
+  │
+  ▼
+Safety monitor detects fault
+  │
+  ▼
+Normal operation disabled
+  │
+  ▼
+Intersection enters defined safe/failure mode
+  │
+  ▼
+Fault recorded
+  │
+  ▼
+Manual/controlled reset required
+```
+
+EN 12675 explicitly addresses this type of diagnostic and failure behavior. 
+
+---
+
+# 15. One particularly interesting clue: Bosnia already has the relevant standards
+
+The Institute for Standardization of Bosnia and Herzegovina has adopted:
+
+**BAS EN 12675:2018** — traffic-controller functional safety. 
+
+It also has **BAS EN 50293:2024**, covering electromagnetic compatibility of road traffic signal systems and explicitly including controllers, housings, interconnections, detectors, monitoring equipment and power supply. 
+
+And signal heads are covered by the corresponding BAS EN 12368 family. 
+
+So there is a strong standards framework around the Sarajevo installation.
+
+**But:** adoption of a standard at national level does not by itself prove that a particular Sarajevo controller has been certified/tested against every provision of that standard. You need the manufacturer's declaration, test report, certificate, or procurement specification to establish that.
+
+---
+
+# 16. My current engineering assessment
+
+I'd rate the evidence like this:
+
+| Question | Evidence | My assessment |
+|---|---|---|
+| Does Sarajevo now have modern local traffic controllers? | Strong | **Yes** |
+| Are controllers connected to adaptive central management? | Strong | **Yes** |
+| Are signal outputs locally controlled? | Strong/inferred from architecture | **Yes** |
+| Are conflicting signal states addressed by the applicable safety framework? | Strong | **Yes** |
+| Is BAS EN 12675 relevant? | Very strong | **Yes** |
+| Is there local fault/conflict monitoring? | Strongly implied by controller safety requirements | **Very likely** |
+| Is the monitoring independent of the adaptive algorithm? | **Not publicly demonstrated** | **Unknown** |
+| Is there a separate MMU/CMU PCB? | No public evidence found | **Unknown / not established** |
+| Is there a physically wired conflict whitelist? | No public evidence found | **Unknown / not established** |
+| Does Sarajevo use a North-American TS1/TS2-style MMU? | No evidence | **Do not claim this** |
+| Does Sarajevo have an EN-12675-style safety mechanism? | Strong evidence | **Very likely / expected** |
+
+---
+
+# 17. An important correction to the terminology for your paper
+
+If this is going into an engineering paper, I would **not write**:
+
+> "Sarajevo uses malfunction management units (MMUs)."
+
+Not yet.
+
+I'd write something more defensible:
+
+> **"The Sarajevo ATMS incorporates modern local traffic-signal controllers and is subject to the European/Bosnian functional-safety framework for traffic-signal controllers (BAS EN 12675:2018). Public project documentation confirms local controllers, new signal cabinets and centralized adaptive control across 163 intersections. However, the publicly available documentation reviewed does not identify whether conflict monitoring is implemented using a separate hardware Conflict Monitor/Malfunction Management Unit or as an integrated/independent safety function within the traffic-signal controller."**
+
+That is a much stronger research statement because it distinguishes **documented facts from an engineering inference**.
+
+---
+
+## 18. And this gives us a very good next research step
+
+I think we can go one level deeper.
+
+The **missing piece is the actual Sarajevo controller/cabinet manufacturer and model**.
+
+Once we identify that, we can look up its technical manual and determine whether it has:
+
+- an independent conflict monitor;
+- dual safety processors;
+- hardware interlocks;
+- output-voltage monitoring;
+- watchdog supervision;
+- safety-rated firmware;
+- a configurable conflict matrix;
+- removable memory/configuration cards;
+- or a separate MMU/CMU.
+
+The EBRD procurement documents are publicly identifiable, but the detailed technical tender documentation is behind ECEPP access rather than exposed in the public award notice. 
+
+**That is the document trail I would pursue next:** identify the exact controller model installed in Sarajevo, then map its safety architecture against **BAS EN 12675 / EN 12675**.
+
+---
+
+Yes. I went another level down the evidence chain: **EBRD procurement records → Sarajevo Canton project documentation → BS Telecom's own ATMS/BS Husky material → the consultant's project description → photographs of the field installation → applicable BAS/EN safety standards → candidate controller architectures.**
+
+The result is more informative than I expected, although there is one important gap: **the public record still does not disclose the exact make/model of the 2024–26 Sarajevo intersection controller.** That means I can now reconstruct the architecture with fairly high confidence, but I cannot honestly label a particular PCB as Sarajevo's MMU.
+
+## Executive finding
+
+**I would now characterize Sarajevo's system as follows:**
+
+> **Central adaptive traffic-management software + local intelligent intersection controllers + local safety/conflict supervision + field signal output hardware.**
+
+The central system is **not the safety barrier I would be worried about**. The safety-critical function belongs at the intersection/controller level.
+
+What I **cannot establish from public documentation** is whether the local controller's conflict monitor is:
+
+1. a physically separate MMU/CMU,
+2. a separate safety processor/card inside the controller, or
+3. another EN-12675-compliant hardware architecture.
+
+And I found **no evidence that Sarajevo uses the traditional "hard-wired whitelist PCB" MMU architecture** you described originally.
+
+---
+
+# 1. First, the physical evidence
+
+The Sarajevo Canton project explicitly says that the works included:
+
+- replacement/installation of **new traffic-signal cabinets**;
+- replacement of signal cabling;
+- new LED signal heads;
+- inductive loops;
+- detection radar;
+- PTZ cameras;
+- pedestrian buttons;
+- new/treated signal poles.
+
+The December 2024 update said work had begun at 37 intersections, with **395 vehicle, tram and pedestrian signal heads**, 66 pedestrian buttons, new cabling, new vandal-resistant signal cabinets and inductive loops. 
+
+
+
+The photographs are useful because they show this is genuinely a **cabinet-level reconstruction**, not simply cameras feeding a cloud application. The installation crews are working on new field wiring, poles and intersection equipment. 
+
+By May 2026, Sarajevo Canton reported that equipment had been installed at **all 163 intersections**, including PTZ cameras, radar detectors and inductive loops. It specifically says that the radar/loop data are supplied to **both the traffic-signal controllers and the traffic-management centre**, after which algorithms change the signal operating regime. 
+
+That sentence is particularly significant for your safety analysis.
+
+---
+
+# 2. The Sarajevo architecture we can actually substantiate
+
+The best evidence-supported model is:
+
+```text
+                       SARAJEVO TRAFFIC MANAGEMENT CENTRE
+                       ───────────────────────────────────
+
+                 Traffic data / optimization algorithms
+                                │
+                                │ communications
+                                ▼
+                  ┌─────────────────────────────┐
+                  │ LOCAL INTERSECTION         │
+                  │ TRAFFIC CONTROLLER         │
+                  │                             │
+                  │ • phase/plan control        │
+                  │ • detector processing       │
+                  │ • coordination              │
+                  │ • tram priority              │
+                  │ • adaptive operation        │
+                  │                             │
+                  │ [SAFETY / CONFLICT LAYER]   │
+                  │          ???                │
+                  └─────────────┬───────────────┘
+                                │
+                         output drivers
+                                │
+              ┌─────────────────┼──────────────────┐
+              │                 │                  │
+              ▼                 ▼                  ▼
+          Vehicle           Tram signals      Pedestrian
+          signals                              signals
+
+              ▲                 ▲                  ▲
+              │                 │                  │
+       ┌──────┴─────────────────┴──────────────────┴──────┐
+       │             FIELD DETECTION                       │
+       │                                                   │
+       │  inductive loops    radar    PTZ/video   buttons │
+       └───────────────────────────────────────────────────┘
+```
+
+The **top half is well supported by Sarajevo documentation**. The box marked `???` is the crucial part that public documentation does not expose.
+
+The Canton says the local controllers receive traffic information and participate in changing the signal regime, while BS Telecom says its traffic-management platform can integrate different intersection-controller brands and send optimized information to those controllers. 
+
+---
+
+# 3. BS Telecom is more of an integrator/software layer than the actual signal-controller manufacturer
+
+This is another important finding.
+
+The EBRD contract was awarded to the joint venture:
+
+**BS Telecom Solutions Sarajevo + BH Telecom Sarajevo**
+
+for **€9,533,767.55**, with a scheduled completion date of 20 May 2025. 
+
+[EBRD contract award notice](https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=29406214&locale=fr)
+
+But BS Telecom's own material says something revealing about its platform:
+
+> BS Husky can integrate with **different types/brands of intersection controllers**.
+
+It collects traffic data, performs optimization of flows, green times, priorities and green-wave corridors, and sends the resulting information to the controllers. 
+
+That means **BS Husky does not inherently tell us what hardware is inside the Sarajevo cabinet**.
+
+This is actually good engineering practice: the central management platform can be controller-vendor-neutral.
+
+---
+
+# 4. BS Telecom's architecture strongly supports a local-controller model
+
+BS Telecom describes BS Husky as a modular SCADA/TMS platform with:
+
+- central server;
+- local communications;
+- equipment interfaces;
+- redundancy;
+- integration with field devices.
+
+Its documentation explicitly describes systems where the central system communicates with local equipment and, depending on the equipment, local controllers/PLCs continue operating independently if the central server goes down. 
+
+For Sarajevo specifically, the Canton says that the **semaforski kontrolori** receive the detector information themselves, alongside the central control centre. 
+
+So I would **not** model Sarajevo like this:
+
+```text
+Camera/radar
+     ↓
+Central server
+     ↓
+"GREEN NORTH"
+     ↓
+raw signal output
+```
+
+I would model it like this:
+
+```text
+Camera/radar/loop
+       ↓
+Central ATMS ──────► Local controller
+                          │
+                          ├── traffic logic
+                          │
+                          ├── safety logic
+                          │
+                          └── signal outputs
+```
+
+That distinction is critical to the safety case.
+
+---
+
+# 5. The actual controller manufacturer remains the missing piece
+
+I searched specifically for:
+
+- "Sarajevo traffic controller"
+- "Sarajevo semaforski kontroler"
+- "Sarajevo ITC-3"
+- "Sarajevo SWARCO"
+- "Sarajevo Siemens traffic controller"
+- BS Telecom + controller
+- BS Telecom + Sarajevo + ITC-3
+
+I **did not find a Sarajevo-specific source naming the controller manufacturer/model installed under this project.**
+
+That is surprisingly significant.
+
+The EBRD public award notice gives us the contractor, but not the equipment bill of materials. The detailed tender documentation is referenced by EBRD as being available through ECEPP, but the detailed technical package is behind the ECEPP access system rather than exposed in the public notice. 
+
+[EBRD tender notice / ECEPP opportunity](https://ecepp.ebrd.com/delta/viewNotice.html?accessCode=R4X58M874B&utm_source=chatgpt.com)
+
+So I don't want to make the common research mistake of saying:
+
+> "BS Telecom installed SWARCO controllers."
+
+We **don't have sufficient evidence for that statement.**
+
+---
+
+# 6. But I found a very interesting candidate architecture: SWARCO ITC-3
+
+There is a reason SWARCO keeps appearing in this investigation.
+
+BS Telecom lists **SWARCO as one of its technology partners**, alongside Siemens, Kapsch, Sick, etc. 
+
+[BS Telecom — partners and references](https://bstelecom.ba/en/references-and-partners?utm_source=chatgpt.com)
+
+And SWARCO's ITC-3 is almost a textbook example of the kind of European controller architecture we are looking for.
+
+The ITC-3 contains:
+
+- main CPU;
+- **two safety CPUs**;
+- signal-group cards;
+- detector cards;
+- monitored outputs;
+- safety relays;
+- voltage/current monitoring;
+- signal-conflict monitoring;
+- sequence/timing monitoring.
+
+The manufacturer says the safety processors monitor:
+
+- signal conflicts;
+- mains voltage;
+- voltage dips;
+- frequency;
+- flash periods;
+- plan cycles;
+- signal timing;
+- lamp minimum/maximum loads.
+
+If a dangerous condition is detected, safety relays are switched off. The controller is certified against **EN 12675** and designed to **IEC 61508 SIL 3**. 
+
+[SWARCO ITC-3 technical description](https://www.scribd.com/document/834224944/SWARCO-ITC-3-Description-2022?utm_source=chatgpt.com)
+
+### But this is NOT evidence that Sarajevo uses ITC-3.
+
+It is an **architectural comparison only**.
+
+I found no Sarajevo project document saying:
+
+> "Controller = SWARCO ITC-3."
+
+That distinction needs to remain explicit in your research.
+
+---
+
+# 7. And the ITC-3 answers your original MMU question beautifully
+
+Look at its internal architecture:
+
+```text
+                 SWARCO ITC-3
+              ┌─────────────────┐
+              │ Main CPU        │
+              │                 │
+              │ traffic logic   │
+              └────────┬────────┘
+                       │
+              ┌────────▼────────┐
+              │ Safety CPU #1   │
+              │ Safety CPU #2   │
+              │                 │
+              │ conflict logic  │
+              │ timing checks   │
+              │ voltage checks  │
+              └────────┬────────┘
+                       │
+             ┌─────────▼──────────┐
+             │ Signal-group cards │
+             │                    │
+             │ R / Y / G outputs  │
+             │ current monitoring │
+             │ voltage monitoring │
+             └─────────┬──────────┘
+                       │
+                  safety relays
+                       │
+                       ▼
+                  signal heads
+```
+
+That is **not the old-style external MMU model**:
+
+```text
+Controller → separate MMU → lamps
+```
+
+Instead, safety monitoring is integrated into the controller rack while still being implemented through independent/redundant safety hardware.
+
+And the ITC-3 documentation explicitly says its signal-group logic uses a **conflict matrix between signal groups**. 
+
+So this is very close to what you were initially describing conceptually — **but implemented as modern redundant safety electronics rather than necessarily as a separate "whitelist PCB."**
+
+---
+
+# 8. This fits the Bosnian standard remarkably well
+
+Bosnia and Herzegovina's current standard is:
+
+**BAS EN 12675:2018 — Traffic signal controllers — Functional safety requirements.**
+
+ISBIH describes it as specifying functional safety requirements for traffic signal controllers that control conflicting vehicle and pedestrian traffic safely. It is an identical adoption of EN 12675:2017. 
+
+[ISBIH — BAS EN 12675:2018](https://isbih.gov.ba/en/standard/303636?utm_source=chatgpt.com)
+
+This is not just a general electrical-safety standard.
+
+It specifically addresses the **safety of the controller that controls conflicting traffic movements**.
+
+The EN 12675 material also explicitly defines conflict-fault classes such as simultaneous configured conflicting green signals. 
+
+So the engineering chain is now:
+
+```text
+Sarajevo project
+       │
+       ▼
+New local signal controllers
+       │
+       ▼
+Bosnian standard BAS EN 12675
+       │
+       ▼
+Functional safety requirements
+       │
+       ▼
+Conflict detection / safe failure
+```
+
+What remains unknown is **how the Sarajevo supplier physically implements that requirement**.
+
+---
+
+# 9. There is also a second relevant standard
+
+ISBIH published **BAS EN 50293:2024 — Road traffic signal systems — Electromagnetic compatibility**.
+
+Its scope is unusually useful for your investigation because it explicitly covers:
+
+- signal heads;
+- controllers;
+- housings;
+- interconnections;
+- traffic detectors;
+- monitoring equipment;
+- electrical supply.
+
+It excludes the central office equipment. 
+
+[ISBIH — BAS EN 50293:2024](https://isbih.gov.ba/en/standard/336833?utm_source=chatgpt.com)
+
+That gives us another useful conceptual boundary:
+
+```text
+              CENTRAL OFFICE
+          ┌────────────────────┐
+          │ ATMS / TMC         │
+          │                    │
+          │ NOT the EN 50293   │
+          │ field safety core  │
+          └─────────┬──────────┘
+                    │
+                    │
+          ┌─────────▼──────────┐
+          │ INTERSECTION       │
+          │                    │
+          │ Controller         │
+          │ Cabinet            │
+          │ Detector interfaces│
+          │ Monitoring         │
+          │ Signal wiring      │
+          └────────────────────┘
+```
+
+This reinforces the idea that **the safety-critical intersection equipment is distinct from the TMC software.**
+
+---
+
+# 10. What the actual Sarajevo cabinet probably contains
+
+We can't see the internal cabinet schematic yet, so I would present this as a **reconstructed engineering model**, not a photographically verified schematic:
+
+```text
+                 ┌─────────────────────────────┐
+                 │       SARAJEVO TMC          │
+                 │  Adaptive traffic software  │
+                 │  Traffic optimization       │
+                 └─────────────┬───────────────┘
+                               │
+                         IP / communications
+                               │
+                               ▼
+┌───────────────────────────────────────────────────────────┐
+│                 INTERSECTION CABINET                       │
+│                                                           │
+│  ┌─────────────────────────────────────────────────────┐  │
+│  │ LOCAL TRAFFIC CONTROLLER                            │  │
+│  │                                                     │  │
+│  │ • signal plans                                      │  │
+│  │ • phases                                            │  │
+│  │ • coordination                                      │  │
+│  │ • detector inputs                                   │  │
+│  │ • adaptive commands                                 │  │
+│  └───────────────────────┬─────────────────────────────┘  │
+│                          │                                │
+│                 ┌────────▼────────┐                       │
+│                 │ SAFETY FUNCTION │                       │
+│                 │                │                       │
+│                 │ conflict check │                       │
+│                 │ timing check   │                       │
+│                 │ output monitor │                       │
+│                 │ failure mode   │                       │
+│                 └────────┬───────┘                       │
+│                          │                                │
+│                 ┌────────▼────────┐                       │
+│                 │ OUTPUT MODULES  │                       │
+│                 │ R / Y / G       │                       │
+│                 │ pedestrian      │                       │
+│                 │ tram            │                       │
+│                 └────────┬────────┘                       │
+│                          │                                │
+│                    field cables                          │
+└──────────────────────────┼────────────────────────────────┘
+                           │
+        ┌──────────────────┼──────────────────┐
+        ▼                  ▼                  ▼
+   VEHICLE SIGNALS    TRAM SIGNALS      PEDESTRIAN
+                                          SIGNALS
+
+       ▲                  ▲                   ▲
+       │                  │                   │
+       └────────── DETECTORS ─────────────────┘
+              loops / radar / buttons
+```
+
+### Confidence levels
+
+**High confidence**
+
+- TMC exists.
+- 163 intersections are equipped.
+- Local signal controllers exist.
+- New cabinets were installed.
+- Radar + inductive-loop detection exists.
+- Controllers interact with the adaptive system.
+- Adaptive decisions are not simply raw lamp commands from the TMC.
+
+**High confidence**
+
+- Sarajevo is operating under a European/Bosnian traffic-controller safety framework centered on BAS EN 12675.
+
+**Medium-high confidence**
+
+- Conflict/safety monitoring exists at the local controller level, because that is the normal implementation of the applicable controller safety requirements.
+
+**Unknown**
+
+- Separate physical MMU/CMU.
+- Exact controller manufacturer.
+- Exact controller model.
+- Whether the conflict matrix is implemented in dedicated hardware, redundant safety CPUs, or another architecture.
+- Whether actual output voltage/current is monitored.
+- Exact failure-state behavior.
+
+---
+
+# 11. The "whitelist" concept probably exists — but not necessarily as a literal wired PCB
+
+This is the subtle point I'd emphasize in your paper.
+
+A modern controller can have:
+
+```text
+                 CONFIGURATION
+                       │
+                       ▼
+              ┌─────────────────┐
+              │ Signal-group    │
+              │ conflict matrix │
+              └────────┬────────┘
+                       │
+                       ▼
+              SAFETY PROCESSOR
+                       │
+            ┌──────────┴──────────┐
+            │                     │
+       permitted state       prohibited state
+            │                     │
+            ▼                     ▼
+        execute                  FAULT
+                                  │
+                                  ▼
+                            safe/failure mode
+```
+
+Functionally, that **is a whitelist**.
+
+But physically it could be implemented as:
+
+- hardware logic;
+- safety-processor memory;
+- redundant configuration memory;
+- FPGA logic;
+- safety-rated firmware;
+- or a dedicated conflict-monitor module.
+
+Therefore:
+
+> **"Sarajevo has a conflict whitelist"**
+
+may ultimately be technically defensible.
+
+But:
+
+> **"Sarajevo has a physically wired MMU whitelist PCB"**
+
+remains unproven.
+
+---
+
+# 12. One thing I found that is especially useful: Sarajevo's consultant
+
+The EBRD separately hired a consortium of **Proyapı + ISSD Bilişim + PPG Sarajevo** for technical assistance, procurement support, works supervision and project implementation support. The contract was €408,300. 
+
+Proyapı itself now describes the assignment as the **Sarajevo Smart Transportation Systems Project**, covering all 163 intersections and the Central Traffic Management System. 
+
+[Proyapı — Sarajevo Smart Transportation Systems Project](https://www.proyapi.com/en/project-detail%26id%3D13?utm_source=chatgpt.com)
+
+This is useful because it tells us the project wasn't designed entirely by BS Telecom after winning the construction contract. There was an **independent technical-assistance/procurement/supervision layer**.
+
+For a safety investigation, that's exactly the documentation trail I'd want.
+
+---
+
+# 13. There is probably a very valuable document sitting behind ECEPP
+
+The original EBRD tender explicitly states that the procurement documentation included:
+
+> detailed technical and financial requirements.
+
+Those documents were made available through ECEPP to registered participants. 
+
+The public award notice unfortunately doesn't reproduce those technical specifications.
+
+That is almost certainly where we would find things such as:
+
+```text
+Traffic Controller
+Manufacturer: ______
+Model: ______
+Compliance: EN 12675
+Signal groups: ______
+Detector inputs: ______
+Safety monitoring: ______
+Communication protocol: ______
+Cabinet: ______
+Output monitoring: ______
+```
+
+and potentially:
+
+```text
+Conflict monitoring unit:
+YES / NO
+
+Independent safety processor:
+YES / NO
+
+Conflict matrix:
+Hardware / Software / Memory
+
+Output monitoring:
+YES / NO
+```
+
+**That is the document that would finally settle your MMU question.**
+
+---
+
+# 14. My present conclusion about the MMU question
+
+If I were reviewing a paper about this, I would currently write:
+
+> **The Sarajevo adaptive traffic-management project does not publicly document a conventional standalone Malfunction Management Unit (MMU)/Conflict Monitor Unit (CMU). The project does, however, employ new local traffic-signal controllers at 163 intersections within a system subject to the BAS EN 12675 functional-safety framework. The architecture described by Sarajevo Canton places traffic-signal controllers at the intersection level, while BS Telecom's central ATMS provides adaptive optimization and communicates with the controllers. Therefore, conflict prevention is expected to be implemented locally within or alongside the traffic controller rather than by the central adaptive-management software. The precise implementation—standalone conflict-monitor hardware, redundant safety processors, or another EN 12675-compliant architecture—cannot be established from the publicly available documentation located to date.**
+
+That's now a **fairly strong engineering conclusion** rather than speculation.
+
+---
+
+## The most interesting candidate: integrated safety controller
+
+For comparison, the SWARCO ITC-3 architecture demonstrates exactly what a modern European implementation could look like:
+
+```text
+               Main traffic CPU
+                      │
+          ┌───────────┴───────────┐
+          │                       │
+      Safety CPU 1           Safety CPU 2
+          │                       │
+          └───────────┬───────────┘
+                      │
+              conflict matrix
+                      │
+              output supervision
+                      │
+              voltage/current
+                 monitoring
+                      │
+                safety relays
+                      │
+                   SIGNALS
+```
+
+The ITC-3 has two safety CPUs, monitored signal outputs and conflict supervision and is certified to EN 12675/IEC 61508 SIL 3. 
+
+**Again: I am not saying Sarajevo uses ITC-3.** I'm using it to demonstrate what the likely *class* of European safety architecture looks like if Sarajevo's undisclosed controller follows this design philosophy.
+
+---
+
+# 15. What I would do next if this is becoming a serious research paper
+
+We have reached the point where **more generic web searching has diminishing returns**.
+
+The next evidence target should be the **as-built technical documentation**, specifically:
+
+### Highest priority
+
+1. **Traffic-controller make/model list**
+2. **Intersection cabinet electrical schematic**
+3. **Controller datasheet**
+4. **Signal-group configuration**
+5. **Conflict matrix**
+6. **Safety/conflict-monitor specification**
+7. **FAT/SAT test reports**
+8. **Declaration of conformity / EN 12675 test certificate**
+9. **As-built documentation for a representative intersection**
+
+And I would specifically ask for:
+
+> **"Shema semaforskog ormara / electrical cabinet schematic for one representative intersection implemented under the Adaptive Traffic Management System project."**
+
+and:
+
+> **"Technical specification and manufacturer/model of the installed semaforski kontrolor."**
+
+and:
+
+> **"Documentation describing conflict monitoring / conflict matrix / safety monitoring according to BAS EN 12675:2018."**
+
+Those three requests should answer the original question almost completely.
+
+### One practical route
+
+The EBRD record identifies **Emir Hota, Head of the Project Implementation Unit, Ministry of Transport of Sarajevo Canton** as the project contact, while the Canton Ministry is the client. 
+
+
+
+You could therefore make a formal technical-information request specifically asking for the above documents. That would be much more productive than asking simply *"Does Sarajevo use MMUs?"*
+
+---
+
+## Bottom line
+
+**We are considerably closer now.**
+
+| Question | Current finding |
+|---|---|
+| New physical signal cabinets? | **Confirmed** |
+| 163 equipped intersections? | **Confirmed** |
+| Local intersection controllers? | **Confirmed** |
+| Adaptive central system? | **Confirmed** |
+| Local controller receives detector data? | **Confirmed** |
+| BS Telecom provides central ATMS/optimization? | **Confirmed** |
+| Sarajevo subject to BAS EN 12675 framework? | **Strongly established as applicable standard** |
+| Local conflict/safety supervision expected? | **Very likely** |
+| Separate MMU/CMU? | **Not established** |
+| Physically wired whitelist PCB? | **Not established** |
+| Exact controller manufacturer/model? | **Still unidentified publicly** |
+| SWARCO ITC-3 specifically? | **Plausible architectural candidate, but NOT demonstrated for Sarajevo** |
+
+So **I would not yet claim "Sarajevo uses MMUs."** I would claim that **Sarajevo's new ATMS has local traffic controllers operating within a European functional-safety architecture, and that the central adaptive system should be separated conceptually from the local safety mechanism.**
+
+The remaining question is now a very concrete one: **what is inside one of those new Sarajevo cabinets?** The EBRD technical tender/as-built package and a controller model number are the two pieces most likely to answer it definitively.

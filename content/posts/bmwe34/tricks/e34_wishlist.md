@@ -4,7 +4,8 @@ title: "Upgrade+Wishlist"
 
 ### Mini Wishlist
 
-- [BMW Bentley Service Manual Hardcopy for E34](https://racegerman.com/collections/e34-all-products/products/bmw-bentley-service-manuals?variant=41851859009690), and also [BMW 5 & 6 Series - E12, E24, E28, E34 Restoration Tips & Techniques](https://www.pelicanparts.com/More_Info/BK211056.htm?pn=BK-211056&SVSVSI=219&DID=45742). The [Guide to European Automotive Electrical Systems](https://www.pelicanparts.com/More_Info/BKBHME.htm?pn=BK-BHME&SVSVSI=219&DID=31321) published by Bentley seems like a good book as well.
+- [BMW Bentley Service Manual Hardcopy for E34](https://racegerman.com/collections/e34-all-products/products/bmw-bentley-service-manuals?variant=41851859009690), and also [BMW 5 & 6 Series - E12, E24, E28, E34 Restoration Tips & Techniques](https://www.pelicanparts.com/More_Info/BK211056.htm?pn=BK-211056&SVSVSI=219&DID=45742). The [Guide to European Automotive Electrical Systems](http://www.bentleypublishers.com/automotive-reference/automotive-reference/hack-mechanic-guide-to-european-automotive-electrical-systems.html?null) published by Bentley seems like a good book as well.
+- [BMW E34 5 Series Service Manual - Hardcopy](https://www.ecstuning.com/b-bentley-parts/bmw-e34-5-series-1989-1995-service-manual/b595/) (~125 USD)
 
 ### Upgrade: Performance
 
@@ -13,7 +14,11 @@ title: "Upgrade+Wishlist"
 - [REGULAR Short Shifter for BMW E34 w/ Direct Fit Kit](https://coolerworx.com/products/regular-short-shifter-for-bmw-e30-e34-e36-e46-e8x-e9x-and-more) (~1.110 BAM).
   - The difference between **PRO** and **REGULAR** is that the PRO has a so-called *Self-centering Spring*, which makes the shifter always stays centered, even in hard braking and cornering, providing consistent shifting feedback. Basically, no second-guessing, slam the gears without worry.
   - The [Direct Fit Kit](https://coolerworx.com/products/coolerworx-short-shifter-direct-fit-kit-bmw) for BMW E34 Chasis is included in above prices, but can be bought separately (~271 BAM)
-
+- [Rennsport Exhaust Mainfold: 520i 24V (_M50_)](https://olx.ba/artikal/63134330) (~530 BAM).
+  - This aftermarket exhaust mainfold is made of a stainless steel, and fits the BMW E34 5-Series for both 520i/525i 24V (_M50_) engines.
+  - The package includes the exhaust mainfold and a fitting kit, gaskets, and a mounting bracket. The product is high-quality, polished, and is easy to install with minimal effort and welding.
+  - The upgrade would provide better performance, sporty look, and better overall exhaust flow and sound. It is intended for race/track use only - the exhaust mainfold is not approved for TUV (_German Road Traffic Licensing Standards_).
+  - More expensive options are [Supersprint](https://www.supersprint.com/en-eu/bmw-3-series-e34/supersprint-performance-sport-exhaust-bmw-e34-520i/manifoldbrleft-hand-drivebrstainless-steel-for-oem-catalytic-converter-v1.aspx)'s hi-perf exhaust systems (~ 1500 EUR) along with their [center exhaust](https://www.supersprint.com/en-eu/bmw-3-series-e34/supersprint-performance-sport-exhaust-bmw-e34-520i/783023-centre-exhaust.aspx)'s and [rear exhaust](https://www.supersprint.com/en-eu/bmw-3-series-e34/supersprint-performance-sport-exhaust-bmw-e34-520i/783026-rear-exhaust-oo76.aspx)'s mufflers.
 
 ### Upgrade: Wheels/Rims
 
@@ -24,7 +29,9 @@ title: "Upgrade+Wishlist"
 ### Upgrade: Style/Exterior
 
 - [E34 MTech/M5 Front Lip](https://racegerman.com/collections/e34-all-products/products/e34-mtech-lip) -
-  _Bought ✨_
+  _Bought ✨_, but sold quickly after, didn't like it.
+- [E34 MT Design M5/M-Tech Front Bumper](https://olx.ba/artikal/67944014) - (~ 500 BAM), for [400 BAM](https://olx.ba/artikal/60537933)
+- [E34 MT Design M5/M-Tech Rear Bumper](https://olx.ba/artikal/67944059) - (~ 700 BAM), for [450 BAM](https://olx.ba/artikal/64436889)
 - [E34 MTech/M5 Rear Lip](https://www.myclassicparts.com/product/bmw-e34-parts/)
 - [GTR Performance Front Bumper (Splitter) for M5](https://protuning.com/en/63584-gtr-performance-front-bumper-splitter-for-e34-m5)
 - [Headlight Duct Cold Air intake mod](https://racegerman.com/products/e34-headlight-duct)
@@ -180,3 +187,5 @@ Self upgrade alternatives:
 
 - [BMW E34 Custom Vehicle Reveal/Covering Sheet](https://www.bavrest.com/instrument-clusters.html)
 - [BMW E34 Cluster Glass Transparent Sillicone Glue Adhesive](https://www.myclassicparts.com/product/cluster-glass-transparent-silicone-glue/)
+- [AEM X-Series Wideband AFR Sensor Gauge (Air/Fuel Ratio)](https://www.ecstuning.com/b-aem-electronics--parts/aem-x-series-wideband-uego-afr-sensor-controller-gauge/30-0300~aem/)
+- [VDO Vision Series Analog Gauge for Oil Temperature](https://www.ecstuning.com/b-vdo-parts/vdo-gauges-vdo-vision-series-analog-gauges-oil-temp-priced-each/310-106~vdo/)

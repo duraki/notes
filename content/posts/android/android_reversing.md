@@ -2,6 +2,164 @@
 title: "Android Reverse Engineering"
 ---
 
+### Android Apps (`*.apk`) Attacks
+
+Some quick notes for enumerating and executing different attack vectors against the targeted Android app (APK) for offensive purposes.
+
+**Android//APK: Attacking the `IPC` (Android Intents)**
+
+An [Intent](https://developer.android.com/reference/android/content/Intent) is an object that facilitates communication between components of an Android application. It is commonly used to **start activities**, **start services**, or **deliver broadcasts to a receiver**.
+
+An Intent can encapsulate [several types of information](https://developer.android.com/guide/components/intents-filters#Building):
+
+* **Component name:** The name of the component to start (optional).
+* **Action:** Specifies the general action to be performed (e.g., view, send, or edit).
+* **Category:** Provides additional information about the action, helping Android determine the appropriate component to handle it.
+* **Type:** Defines the MIME type of the data being handled (e.g., “image/png”, “text/plain”).
+* **Data:** Refers to the actual data the Intent operates on, often represented as a URI.
+* **Extras:** Key-value pairs that carry additional information required to accomplish the requested action.
+* **Flags:** Provide additional instructions on how the component should be launched (e.g., start in a new task or clear existing activities).
+
+Intents can be either of these types:
+
+- **Explicit Intent**
+- **Implicit Intent**
+
+**Overview:** _Explicit Intents_
+
+An explicit intent is type of intent when you specify the exact component of the intent and its action. Use case of an explicit intent is various, it can be used for **starting a specific activity**, or managing (`start/stop`) a specific **service** within the APK or the AndroidOS.
+
+Programatically, it can be observed in example Java code below:
+
+```java
+Intent intent = new Intent();
+intent.setComponent(new ComponentName(
+        "io.hextree.attacksurface",
+        "io.hextree.attacksurface.activities.Flag2Activity"
+));
+intent.setAction("io.hextree.action.GIVE_FLAG");
+startActivity(intent);
+```
+
+In above sample code excerpt, a component was given to a initialized `Intent` object, while the action was hardcoded, specifying the exact intent functionality and the component providing it.
+
+**Overview:** _Implicit Intents_
+
+Implicit intent are all forms of _`explicit`_ intents without a specified component, relying the functionality and the action of the intent to be executed natively by the AndroidOS - for example, to open a web page, send an email, take a photo, and similar.
+
+A simple intent of implicit type is shown in Java excerpt code below, which is used to open mobile integrated camera ready to take image.
+
+```java
+Intent intent = new Intent();
+intent.setAction("android.media.action.IMAGE_CAPTURE");
+startActivity(intent);
+```
+
+Using implicit intent types provides a way to ask Android to perform an action, without specifying exact application or component to do it. For example, an implicit intent that opens an URL would open a Google Chrome on AndroidOS, or similar default browser configured by the user on the phone.
+
+One caveat when using _implicit intents_ is that an `Intent Filter` can be used - which provides a way to declare which type of intents an `Activity`, `Service`, or `BroadcastReceiver` it can respond to. The intent filters are placed inside the  `AndroidManifest.xml` file bundled in the final APK.
+
+A Java-based source code example of the `Intent Filter` used programatically is shown below:
+
+```java
+<activity ... >
+    <intent-filter>
+        <action android:name="android.media.action.IMAGE_CAPTURE"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+    </intent-filter>
+</activity>
+```
+
+Vulnerabilities that can arise due to improper intents are:
+
+* Intent Redirect
+* Activity Interception
+* Implicit Intents Hijacking
+* Abusing Intents with Data URI
+* Multiple Intents Chaining
+* Innested Intents Abuse
+
+Reference to [example attack vectors](https://offsecnotes.frankheat.io/Android/Application%20security/IPC/intent%20attack%20surface.html#examples) for more details on how to approach testing of the Android (APK) Intent-related attacks. A different chained vector of intent attack vector is called [Pending Intents](https://offsecnotes.frankheat.io/Android/Application%20security/IPC/pending%20intents.html) which can be abused via two separated Android apps, allowing you to share data from a mutable pending intents.
+
+See also:
+
+- [Android AppSec - IPC (Intents)](https://offsecnotes.frankheat.io/Android/Application%20security/IPC/intent%20attack%20surface.html) ~ by _`@frankheat`_
+- [Android AppSec - IPC (Pending Intents)](https://offsecnotes.frankheat.io/Android/Application%20security/IPC/pending%20intents.html) ~ by _`@frankheat`_
+
+**Android//APK: Attacking the `IPC` (Deep Links)**
+
+Deep links bridge websites and mobile apps by allowing a webpage or link to launch a specific app screen. An app signals that it handles deep links by declaring an activity with an `intent-filter` that includes the `BROWSABLE` category; this means the activity can be started from a web browser.
+
+Deep links are important from a security perspective because they expand the attack surface from app-to-app communication to the broader web. If a user clicks a malicious link, it can trigger the target activity. Although the amount of data that can be passed via a deep link is generally smaller than with direct app-to-app IPC, any vulnerability exposed through a deep link is often more serious because it can be exploited remotely via the web.
+
+See also:
+
+- [Android AppSec - IPC (Deep Links)](https://offsecnotes.frankheat.io/Android/Application%20security/IPC/deep%20links.html) ~ by _`@frankheat`_
+- [Android AppSec - IPC (Deep Links Misconfiguration)](https://offsecnotes.frankheat.io/Android/Application%20security/deep%20link%20misconfiguration.html) ~ by _`@frankheat`_
+
+**Android//APK: Attacking the `IPC` (Broadcast Receiver)**
+
+> Note: this section requires a full understanding of `Intent`-related attacks described above in this note.
+
+A [Broadcast Receiver](https://developer.android.com/develop/background-work/background-tasks/broadcasts) is a core component that allows your app to listen for system-wide broadcast announcements (called broadcast intents) or broadcasts sent by other applications or even your own application.
+
+Apps can register to receive specific broadcasts. When a broadcast is sent, the system automatically routes broadcasts to apps that have subscribed to receive that particular type of broadcast.
+
+Basically, broadcasts can be used as a messaging system across apps and outside of the normal user flow.
+
+Broadcast Receivers don’t display a user interface. Instead, they respond to broadcasted events by performing some logic. For example: starting a service, showing a notification, logging data, etc.
+
+Vulnerabilities that can arise due to **Broadcast Receivers** are:
+
+* Broadcast Redirect
+* Intercept Implicit Intents
+* Response Result Controlling
+
+See also:
+
+- [Android AppSec - IPC (Broadcast Receiver)](https://offsecnotes.frankheat.io/Android/Application%20security/IPC/broadcast%20receivers.html) ~ by _`@frankheat`_
+
+**Android//APK: Attaacking the `IPC` (Content Providers)**
+
+A [Content Provider](https://developer.android.com/reference/android/content/ContentProvider) is one of the four fundamental components of an Android application (along with Activities, Services, and Broadcast Receivers).
+
+By default, Android uses a concept called “Application Sandboxing”. This means App A cannot access App B’s database or files directly. However, sometimes you want to share data. For example WhatsApp needs to access your phone’s Contacts.
+
+The **Content Provider** is the standard interface that connects data in one process with code running in another process.
+
+Vulnerabilities that can arise due to **Content Providers** are:
+
+* SQL Injection
+* Accessing non-exported provider
+* Hijacking Content Provider access with `Intent` reflection
+* Consuming Content Providers for other attack vectors
+
+See also:
+
+- [Android AppSec - IPC (Content Providers)](https://offsecnotes.frankheat.io/Android/Application%20security/IPC/content%20providers.html) ~ by _`@frankheat`_
+
+**Other Android apps. attacks**
+
+See content and notes provided by _`@frankheat`_ for more resources and other AndroidOS and its ABI related attacks when targeting Android apps:
+
+* [Android AppSec - IPC (FileProvider)](https://offsecnotes.frankheat.io/Android/Application%20security/IPC/file%20provider.html)
+    * Access Sensitive Files
+    * Insecure `root-path` FileProvider config
+    * Abusing `Write` Access
+    * Other vulnerabilities in consuming FileProvider
+* [Android AppSec - IPC (Notifications)](https://offsecnotes.frankheat.io/Android/Application%20security/User-visible%20attack%20surfaces/notification.html)
+    * Unprotected Component Exposure
+    * Runtime Notification Hijacking
+* [Android AppSec - IPC (Insecure Data Storage)](https://offsecnotes.frankheat.io/Android/Application%20security/insecure%20data%20storage.html)
+* [Android AppSec - IPC (Services)](https://offsecnotes.frankheat.io/Android/Application%20security/IPC/services.html)
+* [Android AppSec - Instrumentation - Java](https://offsecnotes.frankheat.io/Android/Dynamic%20instrumentation%20with%20Frida/working%20with%20java%20code.html)
+* [Android AppSec - Instrumentation - Native](https://offsecnotes.frankheat.io/Android/Dynamic%20instrumentation%20with%20Frida/working%20with%20native%20code.html)
+
+
+{{< details "Backlinks & References" >}}
+General APK analysis are described in multiple notes and their relevant contents. Some other resoruces are available online: [`apk` analysis introduction](https://offsecnotes.frankheat.io/Android/Analysis%20and%20reversing/apk%20analysis.html), [network interception](https://offsecnotes.frankheat.io/Android/Analysis%20and%20reversing/network%20interception.html), [filesys monitoring](https://offsecnotes.frankheat.io/Android/Analysis%20and%20reversing/fsmon.html), [app debugging](https://offsecnotes.frankheat.io/Android/Analysis%20and%20reversing/debug%20application%20code.html), [native lib analysis](https://offsecnotes.frankheat.io/Android/Analysis%20and%20reversing/analyze%20native%20libraries.html), [binary protection bypasses](https://offsecnotes.frankheat.io/Android/Analysis%20and%20reversing/bypass%20binary%20protections.html), [frameworks](https://offsecnotes.frankheat.io/Android/Analysis%20and%20reversing/framework.html) among others.
+{{< /details >}}
+
 ### Android Shell Commands
 
 **Activities**

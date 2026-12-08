@@ -1,5 +1,6 @@
 ---
 title: "MacOS RE Companion App"
+url: "/ideas/misc/macos-re-companion-app"
 ---
 
 Create a MacOS Reverse Engineering Platform/Framework that will quickly do a static and dynamic analysis of the targeted MachO.
@@ -25,3 +26,8 @@ What it should do:
     - Use: [SwiftInMemoryLoading](https://github.com/slyd0g/SwiftInMemoryLoading), [XPCSniffer](https://github.com/evilpenguin/XPCSniffer)
 - Trace HTTP/S, TCP/UDP and alternative network comm. calls
     - Use: [harlogger](https://github.com/doronz88/harlogger), [NetworkSniffer](https://github.com/evilpenguin/NetworkSniffer)
+
+## Other Ideas
+
+Check out the [random ideas](/misc/random) and misc stuff after my _20-minute_ headspace "_resting_" and relaxation. 😸
+

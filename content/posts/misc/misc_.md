@@ -3,6 +3,25 @@ title: "Misc % Random"
 url: "/misc/random"
 ---
 
+## Apps
+
+**File Managers**
+
+- [`xplorer`](https://github.com/kimlimjustin/xplorer) is a multi-platform file explorer/manager GUI
+
+
+
+## Web Browser(s) & Extensions
+
+**Web Browsers**
+
+* [Floorp](https://github.com/Floorp-Projects/Floorp), cool sane privacy-oriented and fast Firefox fork
+* A crips-looking Firefox _tweak config_ [`gwfox`](https://github.com/akkva/gwfox)
+
+**Extensions**
+* An OSS [MacOS Bookmark Manager](https://github.com/Geek-1001/arcmark) that attaches to any web browser - [`arcmark`](https://github.com/Geek-1001/arcmark)
+* A Chrome Add-on too [zoom any image](https://github.com/extesy/hoverzoom) on mouse hover
+
 ## Web Links
 
 ### Utilities

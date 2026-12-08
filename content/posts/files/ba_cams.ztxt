@@ -1,0 +1,180 @@
+
+BH Streams:
+
+ALL:
+    https://raw.githubusercontent.com/prenj-prog/webcam/refs/heads/main/userbouquet.web_cam____prenj___.tv
+
+BOSNIA:
+    webtvstream.bhtelecom.ba/banja_luka_cam.m3u8
+    webtvstream.bhtelecom.ba/bihac_panorama_cam.m3u8
+    webtvstream.bhtelecom.ba/bjelasnica.m3u8
+    webtvstream.bhtelecom.ba/bjelasnica2.m3u8
+    webtvstream.bhtelecom.ba/jahorina.m3u8
+    webtvstream.bhtelecom.ba/camigman.m3u8
+    webtvstream.bhtelecom.ba/vlasic.m3u8
+    webtvstream.bhtelecom.ba/neum.m3u8
+    webtvstream.bhtelecom.ba/olovo_cam.m3u8
+    webtvstream.bhtelecom.ba/jajce_cam.m3u8
+    webtvstream.bhtelecom.ba/malta.m3u8 - Dolac Malta
+    webtvstream.bhtelecom.ba/hls15/malta_1200.m3u8 - Dolac Malta (2)
+    webtvstream.bhtelecom.ba/tuzla_cam.m3u8
+    webtvstream.bhtelecom.ba/sarajevo_cam.m3u8
+    webtvstream.bhtelecom.ba/stolac_cam.m3u8
+    webtvstream.bhtelecom.ba/mostar_cam_pan.m3u8
+    webtvstream.bhtelecom.ba/mostar_cam.m3u8
+    webtvstream.bhtelecom.ba/hls17/tesanj_cam_1200.m3u8
+    https://sarajevo-airport.ba/Home/GetVideo/3?1793553951408
+    https://sarajevo-airport.ba/Home/GetVideo/2?1793553929911
+    https://sarajevo-airport.ba/Home/GetVideo/1?1793553906390
+    https://www.youtube.com/embed/8F_Q634VyXY
+    https://amsbih.ba/amsbih.ba/kamere/kamere/Lokacija30/0M61Livno.jpg
+        https://amsbih.ba/amsbih.ba/kamere/kamere/
+        https://amsbih.ba/amsbih.ba/kamere/
+            https://amsbih.ba/amsbih.ba/tv1/ - LISTA CITAVA
+            https://amsbih.ba/amsbih.ba/tv2/ - LISTA CITAVA
+        https://kamere.amsbih.ba/#/kamere
+    https://bihamk.ba/spi/kamere +++DODATNE (UNIX TIMESTAMP EPOCH)
+    https://mojawebtv.bhtelecom.ba/ +++DODATNE (M3U8)
+    https://opencctv.org
+    webtvstream.bhtelecom.ba/visoko_cam.m3u8 - NE RADI??
+
+
+- https://worldcam.io
+
+#SERVICE 1:64:3:0:0:0:0:0:0:0::=== Bosnia and Herzegovina ===
+#DESCRIPTION === Bosnia and Herzegovina ===
+#SERVICE 5002:0:1:0:0:0:0:0:0:0:http%3a//webtvstream.bhtelecom.ba/banja_luka_cam.m3u8
+#DESCRIPTION Banja Luka @ bx
+#SERVICE 5002:0:1:0:0:0:0:0:0:0:http%3a//webtvstream.bhtelecom.ba/bihac_panorama_cam.m3u8
+#DESCRIPTION Bihac panorama @ bx
+#SERVICE 5002:0:1:0:0:0:0:0:0:0:http%3a//webtvstream.bhtelecom.ba/bjelasnica.m3u8
+#DESCRIPTION Bjelasnica @ bx
+#SERVICE 5002:0:1:0:0:0:0:0:0:0:http%3a//webtvstream.bhtelecom.ba/neum.m3u8
+#DESCRIPTION Neum @ bx
+#SERVICE 5002:0:1:0:0:0:0:0:0:0:http%3a//webtvstream.bhtelecom.ba/olovo_cam.m3u8
+
+
+- https://webtvstream.bhtelecom.ba/bn_music.m3u8
+
+OPEN TV MOVIES/LINKS:
+- https://raw.githubusercontent.com/ciefp/CiefpVideoPlayer/refs/heads/main/usr/lib/enigma2/python/Plugins/Extensions/CiefpVideoPlayer/opendirectories.txt
+    - NPR: http://23.147.64.113/movies/Other/
+    - http://23.147.64.113/movies/Anime%20Movies/
+    - http://23.147.64.113/tv/Anime/
+    - http://23.147.64.113/tv/Other/
+    - http://5.135.165.24/files/
+    - http://5.9.158.222/PLATINUM/
+    - https://www.squarebirds.org/users/
+    - https://netflix.bellina.ovh
+    - https://github.com/ciefp/CiefpTvProgramSBB - https://epgshare01.online/epgshare01/epg_ripper_RS1.xml.gz
+    - https://epgshare01.online/epgshare01/epg_ripper_HR1.xml.gz
+
+# EPG URLs from epg_list.txt
+EPG_URLS = {
+    "rts1.sr": "https://tvprofil.net/xmltv/data/rts1.sr/weekly_rts1.sr_tvprofil.net.xml.gz",
+    "rts2.sr": "https://tvprofil.net/xmltv/data/rts2.sr/weekly_rts2.sr_tvprofil.net.xml.gz",
+    "b92.sr": "https://tvprofil.net/xmltv/data/b92.sr/weekly_b92.sr_tvprofil.net.xml.gz",
+    "prva-srpska-tv.sr": "https://tvprofil.net/xmltv/data/prva-srpska-tv.sr/weekly_prva-srpska-tv.sr_tvprofil.net.xml.gz",
+    "pink.sr": "https://tvprofil.net/xmltv/data/pink.sr/weekly_pink.sr_tvprofil.net.xml.gz",
+    "nova-s.sr": "https://tvprofil.net/xmltv/data/nova-s.sr/weekly_nova-s.sr_tvprofil.net.xml.gz",
+    "htv1.hr": "https://tvprofil.net/xmltv/data/htv1.hr/weekly_htv1.hr_tvprofil.net.xml.gz",
+    "htv2.hr": "https://tvprofil.net/xmltv/data/htv2.hr/weekly_htv2.hr_tvprofil.net.xml.gz",
+    "htv3.hr": "https://tvprofil.net/xmltv/data/htv3.hr/weekly_htv3.hr_tvprofil.net.xml.gz",
+    "htv4.hr": "https://tvprofil.net/xmltv/data/htv4.hr/weekly_htv4.hr_tvprofil.net.xml.gz",
+    "nova.hr": "https://tvprofil.net/xmltv/data/nova.hr/weekly_nova.hr_tvprofil.net.xml.gz",
+    "rtl.hr": "https://tvprofil.net/xmltv/data/rtl.hr/weekly_rtl.hr_tvprofil.net.xml.gz",
+    "rtl2.hr": "https://tvprofil.net/xmltv/data/rtl2.hr/weekly_rtl2.hr_tvprofil.net.xml.gz",
+    "doma-tv.movie": "https://tvprofil.net/xmltv/data/doma-tv.movie/weekly_doma-tv.movie_tvprofil.net.xml.gz",
+    "plava-televizija.hr": "https://tvprofil.net/xmltv/data/plava-televizija.hr/weekly_plava-televizija.hr_tvprofil.net.xml.gz",
+    "vinkovacka-tv.hr": "https://tvprofil.net/xmltv/data/vinkovacka-tv.hr/weekly_vinkovacka-tv.hr_tvprofil.net.xml.gz",
+    "tv-zapad.hr": "https://tvprofil.net/xmltv/data/tv-zapad.hr/weekly_tv-zapad.hr_tvprofil.net.xml.gz",
+    "slo1.si": "https://tvprofil.net/xmltv/data/slo1.si/weekly_slo1.si_tvprofil.net.xml.gz",
+    "slo2.si": "https://tvprofil.net/xmltv/data/slo2.si/weekly_slo2.si_tvprofil.net.xml.gz",
+    "slo3.si": "https://tvprofil.net/xmltv/data/slo3.si/weekly_slo3.si_tvprofil.net.xml.gz",
+    "nova-m.cg": "https://tvprofil.net/xmltv/data/nova-m.cg/weekly_nova-m.cg_tvprofil.net.xml.gz",
+    "al-jazeera-balkans.info": "https://tvprofil.net/xmltv/data/al-jazeera-balkans.info/weekly_al-jazeera-balkans.info_tvprofil.net.xml.gz",
+    "rtrs.ba": "https://tvprofil.net/xmltv/data/rtrs.ba/weekly_rtrs.ba_tvprofil.net.xml.gz",
+    "bht1.ba": "https://tvprofil.net/xmltv/data/bht1.ba/weekly_bht1.ba_tvprofil.net.xml.gz",
+    "ftv.ba": "https://tvprofil.net/xmltv/data/ftv.ba/weekly_ftv.ba_tvprofil.net.xml.gz",
+    "obn.ba": "https://tvprofil.net/xmltv/data/obn.ba/weekly_obn.ba_tvprofil.net.xml.gz",
+    "hayat-tv.ba": "https://tvprofil.net/xmltv/data/hayat-tv.ba/weekly_hayat-tv.ba_tvprofil.net.xml.gz",
+    "nova-bh.ba": "https://tvprofil.net/xmltv/data/nova-bh.ba/weekly_nova-bh.ba_tvprofil.net.xml.gz",
+    "cartoon-network.toons": "https://tvprofil.net/xmltv/data/cartoon-network.toons/weekly_cartoon-network.toons_tvprofil.net.xml.gz",
+    "disney-channel.toons": "https://tvprofil.net/xmltv/data/disney-channel.toons/weekly_disney-channel.toons_tvprofil.net.xml.gz",
+    "kika.toons": "https://tvprofil.net/xmltv/data/kika.toons/weekly_kika.toons_tvprofil.net.xml.gz",
+    "mtv00s.music": "https://tvprofil.net/xmltv/data/mtv00s.music/weekly_mtv00s.music_tvprofil.net.xml.gz",
+    "cmc.music": "https://tvprofil.net/xmltv/data/cmc.music/weekly_cmc.music_tvprofil.net.xml.gz",
+    "hbo.movie": "https://tvprofil.net/xmltv/data/hbo.movie/weekly_hbo.movie_tvprofil.net.xml.gz",
+    "scifi.movie": "https://tvprofil.net/xmltv/data/scifi.movie/weekly_scifi.movie_tvprofil.net.xml.gz",
+    "cinestar-tv.movie": "https://tvprofil.net/xmltv/data/cinestar-tv.movie/weekly_cinestar-tv.movie_tvprofil.net.xml.gz",
+    "discovery-europe.doc": "https://tvprofil.net/xmltv/data/discovery-europe.doc/weekly_discovery-europe.doc_tvprofil.net.xml.gz",
+    "eurosport.sport": "https://tvprofil.net/xmltv/data/eurosport.sport/weekly_eurosport.sport_tvprofil.net.xml.gz",
+    "sportklub-hr.sport": "https://tvprofil.net/xmltv/data/sportklub-hr.sport/weekly_sportklub-hr.sport_tvprofil.net.xml.gz",
+    "tv-arena-sport-1-hr.sport": "https://tvprofil.net/xmltv/data/tv-arena-sport-1-hr.sport/weekly_tv-arena-sport-1-hr.sport_tvprofil.net.xml.gz",
+    "arena-sport-1-ba.sport": "https://tvprofil.net/xmltv/data/arena-sport-1-ba.sport/weekly_arena-sport-1-ba.sport_tvprofil.net.xml.gz",
+    "tv-arena-sport-1.sport": "https://tvprofil.net/xmltv/data/tv-arena-sport-1.sport/weekly_tv-arena-sport-1.sport_tvprofil.net.xml.gz",
+    "tv-arena-sport-2.sport": "https://tvprofil.net/xmltv/data/tv-arena-sport-2.sport/weekly_tv-arena-sport-2.sport_tvprofil.net.xml.gz",
+    "tv-arena-sport-3.sport": "https://tvprofil.net/xmltv/data/tv-arena-sport-3.sport/weekly_tv-arena-sport-3.sport_tvprofil.net.xml.gz",
+    "cnn.info": "https://tvprofil.net/xmltv/data/cnn.info/weekly_cnn.info_tvprofil.net.xml.gz",
+    "euronews.info": "https://tvprofil.net/xmltv/data/euronews.info/weekly_euronews.info_tvprofil.net.xml.gz",
+    "skynews.info": "https://tvprofil.net/xmltv/data/skynews.info/weekly_skynews.info_tvprofil.net.xml.gz",
+    "bbc1.uk": "https://tvprofil.net/xmltv/data/bbc1.uk/weekly_bbc1.uk_tvprofil.net.xml.gz",
+    "cnbc.info": "https://tvprofil.net/xmltv/data/cnbc.info/weekly_cnbc.info_tvprofil.net.xml.gz",
+    "bloomberg.info": "https://tvprofil.net/xmltv/data/bloomberg.info/weekly_bloomberg.info_tvprofil.net.xml.gz",
+    "rai-1.it": "https://tvprofil.net/xmltv/data/rai-1.it/weekly_rai-1.it_tvprofil.net.xml.gz",
+    "rtl-de.de": "https://tvprofil.net/xmltv/data/rtl-de.de/weekly_rtl-de.de_tvprofil.net.xml.gz",
+    "pro-7.de": "https://tvprofil.net/xmltv/data/pro-7.de/weekly_pro-7.de_tvprofil.net.xml.gz",
+    "kabel-1.de": "https://tvprofil.net/xmltv/data/kabel-1.de/weekly_kabel-1.de_tvprofil.net.xml.gz",
+    "sat-1.de": "https://tvprofil.net/xmltv/data/sat-1.de/weekly_sat-1.de_tvprofil.net.xml.gz",
+    "zdf.de": "https://tvprofil.net/xmltv/data/zdf.de/weekly_zdf.de_tvprofil.net.xml.gz"
+}
+
+
+BALKAN IPTV FORUM:
+- https://sultanovic.info/forum/12
+
+BALKAN IPTV CLUB FORUM:
+
+- https://balkaniptvclub.ydns.eu/index.php
+  Username: 0xSEEDER
+  Email: oats_trellis.1o@icloud.com
+  INVITE CODE: NOTHINGADDED
+
+Oops! Pojavio se neki problem! p.s. ako Vam je zabranjen pristup, u PP Vam je naveden razlog! Ako imate problem koji ne možete sami riješiti oko reset password-a, javite direktno na email balkaniptvclub.original@gmail.com
+
+- https://balkaniptvclub.com/forum/
+    - Šta god da je ovo ...
+
+- Dobar dan .Ima li neko posalite jedna lista licno za moje potrebe iz ovog servera http://olix.cc:8000/get http://reddevils.biz:8000/get
+
+- http://olix.cc/olix.apk
+
+
+  Email: balkaniptvclub.ydns.eu/index.php
+
+
+Telegram:
+
+https://t.me/Besplatne_Iptv_Liste
+https://t.me/s/BalkanMediaChanel?before=272
+https://t.me/balkanmagic/1
+https://t.me/NasaIPTVTutorials
+https://t.me/balkanskabraca
+https://t.me/deportation_alarm
+
+Telegram OSINT:
+
+https://tgstat.com
+https://www.telemetryapp.io
+
+
+-- https://staging.klix.ba
+- https://staging.klix.ba/login
+- https://staging.klix.ba/vrijeme
+- https://staging.klix.ba/kvalitet-zraka/sarajevo
+- https://staging.klix.ba/vrijeme/istocno-sarajevo
+- https://staging.klix.ba/rss
+- https://staging.klix.ba/pretplata
+- https://staging.klix.ba/lokalno
+- https://staging.klix.ba/dojavi-vijest
+- https://id.klix.ba/login

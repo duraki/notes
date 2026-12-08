@@ -177,3 +177,9 @@ their respective categories, namely:
 7. Priv : Elevate Commands
 8. Priv : Password database Commands
 9. Priv : Time Stomp commands
+
+**See also:**
+
+* [Antivirus (AV) Evasion](https://offsecnotes.frankheat.io/Misc/av%20evasion.html)
+* [Metasploit Notes](https://offsecnotes.frankheat.io/Misc/metasploit.html)
+* [Password Cracking](https://offsecnotes.frankheat.io/Misc/password%20cracking.html)

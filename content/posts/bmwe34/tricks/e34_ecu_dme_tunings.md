@@ -74,4 +74,6 @@ Checkout [WinOLS 5.91 Manual _(PDF)_](https://www.evc.de/ftp/winols/WinOLS%20Hel
 
 ### References
 
-* BMW E30 [ECU](https://www.e30zone.net/e30wiki/index.php?title=ECU) and[DME](https://www.e30zone.net/e30wiki/index.php?title=DME) Wiki via [`e30zone.net`](https://www.e30zone.net/)
+* BMW E30 [ECU](https://www.e30zone.net/e30wiki/index.php?title=ECU) and [DME](https://www.e30zone.net/e30wiki/index.php?title=DME) Wiki via [`e30zone.net`](https://www.e30zone.net/)
+* Aftermarket ECU Unit via [Speediuno Standalone OSS](https://wiki.speeduino.com/en/home) project
+* [Automotive Interfaces - Detailed List](https://docs.macchina.cc/product-documentation/m2-docs/detailed-reference/interfaces)

@@ -95,6 +95,28 @@ Seen on [Reddit](https://old.reddit.com/r/simracing/comments/1c95iio/3d_printed_
 
 Another example of SimRacing 3D Printed Panel is shown below.
 ![SimRacing Example](https://i.imgur.com/I7I0FN4.jpeg)
+
+---
+
+Some real after-market solutions include the _Nutron_'s Steering Wheel Buttons Mod1 Panel for Ford Focus RS, [costing around](https://promoto.nutron.pl/nutron-steering-wheel-buttons-mod1.html) _~ cca. 250 EUR_:
+
+![Ford Focus RS MK3 Steering Wheel Plate](https://promoto.nutron.pl/media/products/31834916a0c3d20fe8a0e24d362f10e2/images/thumbnail/big_IMG-3908.jpeg)
+
+![Ford Focus RS MK3 Steering Wheel Plate - Phone Lock](https://promoto.nutron.pl/media/products/31834916a0c3d20fe8a0e24d362f10e2/images/thumbnail/big_IMG-3909.jpeg)
+
+![Ford Focus RS MK3 Steering Wheel Plate - Mounted with phone](https://promoto.nutron.pl/media/products/31834916a0c3d20fe8a0e24d362f10e2/images/thumbnail/big_IMG-3910.jpeg)
+
+![](https://promoto.nutron.pl/media/products/31834916a0c3d20fe8a0e24d362f10e2/images/thumbnail/big_SGOR1878.jpeg)
+![](https://promoto.nutron.pl/media/products/31834916a0c3d20fe8a0e24d362f10e2/images/thumbnail/big_SGOR1874.jpeg)
+![](https://promoto.nutron.pl/media/products/31834916a0c3d20fe8a0e24d362f10e2/images/thumbnail/big_SGOR1881.jpeg)
+
+---
+
+Example of steering wheel quick release hub (12 holes) with electrical connector socket is shown below:
+
+![](https://assets.ecstuning.com/product_library/1608638_x800.webp)
+![](https://assets.ecstuning.com/product_library/1608639_x800.webp)
+
 {{</ details >}}
 
 Fitting Instructions for Control Button Panel can be found [here](https://cdn.shopify.com/s/files/1/2619/8540/files/Fiesta_Panel_Installation_Manual_-_Volantech.pdf).
@@ -103,6 +125,7 @@ Fitting Instructions for Control Button Panel can be found [here](https://cdn.sh
 
 **Real Vehicle**
 
+* [Steering Wheel Buttons Mod1 Panel for Ford Focus RS // MK3](https://promoto.nutron.pl/nutron-steering-wheel-buttons-mod1.html)
 * [6 Button Wired Race Car Steering Wheel Switch Panel](https://volantech.co.uk/products/6-button-wired-race-car-steering-wheel-switch-plate)
 * [10 Button Wired Race Car Steering Wheel Switch Panel](https://volantech.co.uk/products/10-button-wired-race-car-steering-wheel-switch-plate)
 * [8 Button Wired Race Car Steering Wheel Switch Panel](https://volantech.co.uk/products/8-button-wired-race-car-steering-wheel-switch-plate)
